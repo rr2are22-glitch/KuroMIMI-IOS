@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="kuro-maid" data-ears="cat" data-bows="true" data-piercings="true" data-lace="true" data-stripes="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>KuroMimi Chrome</title>
+  <link rel="stylesheet" href="/chrome/chrome.css" />
+  <link rel="stylesheet" href="/assets/ios-mobile.css" />
+</head>
+<body>
+  <!-- Window resize handles (hidden when maximized/fullscreen) -->
+  <div class="resize-handle rh-n" data-dir="n"></div>
+  <div class="resize-handle rh-s" data-dir="s"></div>
+  <div class="resize-handle rh-e" data-dir="e"></div>
+  <div class="resize-handle rh-w" data-dir="w"></div>
+  <div class="resize-handle rh-nw" data-dir="nw"></div>
+  <div class="resize-handle rh-ne" data-dir="ne"></div>
+  <div class="resize-handle rh-sw" data-dir="sw"></div>
+  <div class="resize-handle rh-se" data-dir="se"></div>
+
+  <div id="chrome-root" class="chrome-root">
+    <!-- Transparent Top Ear Stage: Protruding Sculpted Ears -->
+    <div id="ear-stage" class="ear-stage">
+      <div class="ear-drag-gap" data-drag="true"></div>
+
+      <!-- Left Ear -->
+      <button id="ear-left" class="ear-unit ear-left" type="button" title="Погладить ушко ♡">
+        <span class="ear-whisper" id="whisper-left">ня~</span>
+        <!-- Cat Ear Left -->
+        <svg class="ear-svg ear-cat" viewBox="0 0 132 64" fill="none" aria-hidden="true">
+          <path class="ear-outer" d="M10 63 C12 36, 22 9, 36 4 C46 1, 74 20, 108 63 Z" stroke-width="2.6" stroke-linejoin="round"/>
+          <path class="ear-inner" d="M24 62 C26 40, 33 21, 41 17 C49 14, 68 29, 88 62 Z"/>
+          <path class="ear-fluff" d="M30 52 C38 48, 43 49, 49 43 M38 58 C46 54, 52 55, 59 50" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Silver Ear Piercings (Left Ear) -->
+          <g class="ear-piercing">
+            <ellipse cx="18" cy="31" rx="5.5" ry="2.6" transform="rotate(-24 18 31)" stroke-width="2.1"/>
+            <ellipse cx="14" cy="42" rx="5.5" ry="2.6" transform="rotate(-18 14 42)" stroke-width="2.1"/>
+          </g>
+          <!-- Satin Bow -->
+          <g class="ear-bow">
+            <path class="bow-wing" d="M89 53 C78 42, 68 44, 67 52 C66 59, 77 60, 89 54.5 Z" stroke-width="1.6"/>
+            <path class="bow-wing" d="M91 53 C102 42, 113 44, 113 52 C113 59, 102 60, 91 54.5 Z" stroke-width="1.6"/>
+            <path class="bow-tail" d="M87 56 L78 63 M93 56 L102 63" stroke-width="2" stroke-linecap="round"/>
+            <circle class="bow-knot" cx="90" cy="54" r="4" stroke-width="1.5"/>
+          </g>
+        </svg>
+
+        <!-- Bunny Ear Left -->
+        <svg class="ear-svg ear-bunny" viewBox="0 0 132 64" fill="none" aria-hidden="true">
+          <path class="ear-outer" d="M22 63 C14 32, 24 4, 48 4 C70 4, 82 28, 84 63 Z" stroke-width="2.6" stroke-linejoin="round"/>
+          <path class="ear-inner" d="M35 62 C30 36, 37 16, 49 16 C62 16, 69 36, 68 62 Z"/>
+          <path class="ear-stripe" d="M35 32 L66 32 M33 44 L68 44 M34 55 L68 55" stroke-width="2.2" stroke-linecap="round"/>
+          <g class="ear-piercing">
+            <ellipse cx="20" cy="30" rx="5.2" ry="2.4" transform="rotate(-14 20 30)" stroke-width="2.1"/>
+            <ellipse cx="18" cy="40" rx="5.2" ry="2.4" transform="rotate(-10 18 40)" stroke-width="2.1"/>
+          </g>
+          <g class="ear-bow">
+            <path class="bow-wing" d="M84 53 C73 42, 64 44, 64 52 C64 59, 74 60, 84 54.5 Z" stroke-width="1.6"/>
+            <path class="bow-wing" d="M86 53 C97 42, 107 44, 107 52 C107 59, 97 60, 86 54.5 Z" stroke-width="1.6"/>
+            <circle class="bow-knot" cx="85" cy="54" r="4" stroke-width="1.5"/>
+          </g>
+        </svg>
+
+        <!-- Fox Ear Left -->
+        <svg class="ear-svg ear-fox" viewBox="0 0 136 64" fill="none" aria-hidden="true">
+          <path class="ear-outer" d="M4 63 C7 38, 17 7, 35 3 C53 0, 86 24, 122 63 Z" stroke-width="2.6" stroke-linejoin="round"/>
+          <path class="ear-inner" d="M23 62 C25 38, 34 18, 43 16 C56 13, 76 31, 98 62 Z"/>
+          <path class="ear-fluff" d="M26 50 L48 45 L35 56 L62 52" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="ear-piercing">
+            <ellipse cx="14" cy="30" rx="5.4" ry="2.5" transform="rotate(-26 14 30)" stroke-width="2.1"/>
+            <ellipse cx="10" cy="41" rx="5.4" ry="2.5" transform="rotate(-20 10 41)" stroke-width="2.1"/>
+          </g>
+          <g class="ear-bow">
+            <path class="bow-wing" d="M96 52 C85 41, 76 43, 75 51 C75 58, 85 59, 96 53.5 Z" stroke-width="1.6"/>
+            <path class="bow-wing" d="M98 52 C109 41, 119 43, 119 51 C119 58, 109 59, 98 53.5 Z" stroke-width="1.6"/>
+            <circle class="bow-knot" cx="97" cy="53" r="4.1" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </button>
+
+      <!-- Center Ribbon Crest between ears -->
+      <div class="ear-center-drag" data-drag="true">
+        <div class="center-mini-bow" title="KuroMimi Browser">
+          <svg viewBox="0 0 68 28" fill="none" aria-hidden="true">
+            <path class="mini-bow-wing" d="M33 14 C23 4, 11 5, 11 14 C11 22, 23 23, 33 15.5 Z" stroke-width="1.6"/>
+            <path class="mini-bow-wing" d="M35 14 C45 4, 57 5, 57 14 C57 22, 45 23, 35 15.5 Z" stroke-width="1.6"/>
+            <path class="mini-bow-tail" d="M30 17 L23 26 M38 17 L45 26" stroke-width="1.8" stroke-linecap="round"/>
+            <circle class="mini-bow-knot" cx="34" cy="14.5" r="3.8" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Ear -->
+      <button id="ear-right" class="ear-unit ear-right" type="button" title="Погладить ушко ♡">
+        <span class="ear-whisper" id="whisper-right">мурр ♡</span>
+        <!-- Cat Ear Right -->
+        <svg class="ear-svg ear-cat" viewBox="0 0 132 64" fill="none" aria-hidden="true">
+          <path class="ear-outer" d="M122 63 C120 36, 110 9, 96 4 C86 1, 58 20, 24 63 Z" stroke-width="2.6" stroke-linejoin="round"/>
+          <path class="ear-inner" d="M108 62 C106 40, 99 21, 91 17 C83 14, 64 29, 44 62 Z"/>
+          <path class="ear-fluff" d="M102 52 C94 48, 89 49, 83 43 M94 58 C86 54, 80 55, 73 50" stroke-width="1.8" stroke-linecap="round"/>
+          <g class="ear-bow">
+            <path class="bow-wing" d="M43 53 C54 42, 64 44, 65 52 C66 59, 55 60, 43 54.5 Z" stroke-width="1.6"/>
+            <path class="bow-wing" d="M41 53 C30 42, 19 44, 19 52 C19 59, 30 60, 41 54.5 Z" stroke-width="1.6"/>
+            <path class="bow-tail" d="M45 56 L54 63 M39 56 L30 63" stroke-width="2" stroke-linecap="round"/>
+            <circle class="bow-knot" cx="42" cy="54" r="4" stroke-width="1.5"/>
+          </g>
+        </svg>
+
+        <!-- Bunny Ear Right (Playful slight lop tilt!) -->
+        <svg class="ear-svg ear-bunny" viewBox="0 0 132 64" fill="none" aria-hidden="true">
+          <path class="ear-outer" d="M110 63 C120 32, 110 7, 86 9 C64 11, 50 32, 48 63 Z" stroke-width="2.6" stroke-linejoin="round"/>
+          <path class="ear-inner" d="M97 62 C102 37, 96 20, 83 20 C70 20, 63 37, 64 62 Z"/>
+          <path class="ear-stripe" d="M66 34 L97 34 M64 45 L98 45 M64 56 L97 56" stroke-width="2.2" stroke-linecap="round"/>
+          <g class="ear-bow">
+            <path class="bow-wing" d="M48 53 C59 42, 68 44, 68 52 C68 59, 58 60, 48 54.5 Z" stroke-width="1.6"/>
+            <path class="bow-wing" d="M46 53 C35 42, 25 44, 25 52 C25 59, 35 60, 46 54.5 Z" stroke-width="1.6"/>
+            <circle class="bow-knot" cx="47" cy="54" r="4" stroke-width="1.5"/>
+          </g>
+        </svg>
+
+        <!-- Fox Ear Right -->
+        <svg class="ear-svg ear-fox" viewBox="0 0 136 64" fill="none" aria-hidden="true">
+          <path class="ear-outer" d="M132 63 C129 38, 119 7, 101 3 C83 0, 50 24, 14 63 Z" stroke-width="2.6" stroke-linejoin="round"/>
+          <path class="ear-inner" d="M113 62 C111 38, 102 18, 93 16 C80 13, 60 31, 38 62 Z"/>
+          <path class="ear-fluff" d="M110 50 L88 45 L101 56 L74 52" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="ear-bow">
+            <path class="bow-wing" d="M40 52 C51 41, 60 43, 61 51 C61 58, 51 59, 40 53.5 Z" stroke-width="1.6"/>
+            <path class="bow-wing" d="M38 52 C27 41, 17 43, 17 51 C17 58, 27 59, 38 53.5 Z" stroke-width="1.6"/>
+            <circle class="bow-knot" cx="39" cy="53" r="4.1" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </button>
+
+      <div class="ear-drag-gap" data-drag="true"></div>
+    </div>
+
+    <!-- Main Rounded Browser Frame -->
+    <div id="browser-shell" class="browser-shell">
+      <!-- Subtle Gothic-Maid Lace Frill Trim at top inner edge -->
+      <div class="lace-valance" aria-hidden="true"></div>
+
+      <!-- Tab Bar (38px) -->
+      <header id="tab-bar" class="tab-bar">
+        <div class="brand-chip" data-drag="true" title="KuroMimi Browser">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 11 L6 4 L10.5 8.5 H13.5 L18 4 L20 11 V16 C20 18.8 17.8 20.5 15 20.5 H9 C6.2 20.5 4 18.8 4 16 Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="9.2" cy="13.2" r="1.2" fill="currentColor"/>
+            <circle cx="14.8" cy="13.2" r="1.2" fill="currentColor"/>
+            <path d="M10 16 C10.6 16.9 11.4 16.9 12 16 C12.6 16.9 13.4 16.9 14 16" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-name">KuroMimi</span>
+        </div>
+
+        <div id="tabs-strip" class="tabs-strip" role="tablist"></div>
+
+        <div class="tab-actions">
+          <button id="btn-new-tab" class="icon-btn tab-plus-btn" type="button" title="Новая вкладка (Ctrl+T)">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-reopen-tab" class="icon-btn reopen-btn hidden" type="button" title="Вернуть закрытую вкладку (Ctrl+Shift+T)">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 7.5A4.8 4.8 0 1 1 5 11.5M3.5 3.8V7.5H7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="tab-drag-spacer" data-drag="true"></div>
+
+        <!-- Window Controls -->
+        <div class="window-controls">
+          <button id="win-min" class="win-btn" type="button" title="Свернуть">
+            <svg viewBox="0 0 14 14" fill="none"><path d="M3 7.5H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button id="win-max" class="win-btn" type="button" title="Развернуть">
+            <svg viewBox="0 0 14 14" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.6" stroke="currentColor" stroke-width="1.45"/></svg>
+          </button>
+          <button id="win-close" class="win-btn win-close" type="button" title="Закрыть">
+            <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Navigation Toolbar (44px) -->
+      <section id="toolbar" class="toolbar">
+        <div class="nav-group">
+          <button id="btn-back" class="icon-btn" type="button" title="Назад (Alt+←)">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M9.8 3.5L5.2 8L9.8 12.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="btn-forward" class="icon-btn" type="button" title="Вперёд (Alt+→)">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M6.2 3.5L10.8 8L6.2 12.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="btn-reload" class="icon-btn" type="button" title="Обновить (F5)">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M12.6 8A4.6 4.6 0 1 1 11.2 4.7M12.6 3.5V6.5H9.6" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="btn-home" class="icon-btn" type="button" title="Домой">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M2.8 7.6L8 3L13.2 7.6M4.5 6.8V12.8H11.5V6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Monochrome Omnibox -->
+        <form id="omnibox-form" class="omnibox-wrap" autocomplete="off">
+          <span id="sec-indicator" class="sec-indicator" title="Защищённое соединение">
+            <svg class="sec-icon-lock" viewBox="0 0 16 16" fill="none"><rect x="3.5" y="7" width="9" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.45"/><path d="M5.5 7V5.2A2.5 2.5 0 0 1 10.5 5.2V7" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+            <svg class="sec-icon-neko hidden" viewBox="0 0 16 16" fill="none"><path d="M3 7.5L4.5 3L7 5.8H9L11.5 3L13 7.5V11C13 12.5 11.8 13.5 10.2 13.5H5.8C4.2 13.5 3 12.5 3 11Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+            <svg class="sec-icon-warn hidden" viewBox="0 0 16 16" fill="none"><path d="M8 2.8L13.5 12.6H2.5L8 2.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.4V9.2M8 11V11.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+
+          <input id="omnibox-input" class="omnibox-input" type="text" spellcheck="false" placeholder="Введите адрес или запрос..." />
+
+          <button id="btn-zoom-pill" class="zoom-pill hidden" type="button" title="Сбросить масштаб (Ctrl+0)">100%</button>
+
+          <button id="btn-copy-url" class="omnibox-btn" type="button" title="Скопировать ссылку">
+            <svg viewBox="0 0 16 16" fill="none"><rect x="5.2" y="5.2" width="7.4" height="7.4" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.4 10.6V4.2A1.4 1.4 0 0 1 4.8 2.8H10.6" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+          </button>
+
+          <button id="btn-bookmark-star" class="omnibox-btn" type="button" title="Добавить в закладки">
+            <svg viewBox="0 0 16 16" fill="none"><path class="heart-path" d="M8 13.2S2.8 9.9 2.8 6.1A3 3 0 0 1 8 4.2A3 3 0 0 1 13.2 6.1C13.2 9.9 8 13.2 8 13.2Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <!-- Right Utility Actions -->
+        <div class="tool-group">
+          <button id="btn-shield" class="pill-btn shield-btn" type="button" title="Щит от рекламы и трекеров">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2.2L13 4.2V7.8C13 10.9 10.8 13 8 14C5.2 13 3 10.9 3 7.8V4.2L8 2.2Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M5.8 8.1L7.3 9.6L10.3 6.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="shield-count" class="shield-count">0</span>
+          </button>
+          <button id="btn-floating-pet" class="icon-btn" type="button" title="Котик-маскот поверх всех окон (можно таскать!)">
+            <svg viewBox="0 0 16 16" fill="none">
+              <circle cx="4.3" cy="6.1" r="1.3" fill="currentColor"/>
+              <circle cx="6.9" cy="4.2" r="1.3" fill="currentColor"/>
+              <circle cx="9.7" cy="4.2" r="1.3" fill="currentColor"/>
+              <circle cx="11.9" cy="6.2" r="1.3" fill="currentColor"/>
+              <path d="M8 7.1C5.9 7.1 4.4 8.8 4.4 10.7C4.4 12.1 5.5 12.9 6.8 12.6C7.5 12.4 8.5 12.4 9.2 12.6C10.5 12.9 11.6 12.1 11.6 10.7C11.6 8.8 10.1 7.1 8 7.1Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button id="btn-drawer-music" class="icon-btn music-nav-btn" type="button" title="Встроенная музыка без рекламы (Ctrl+M)">
+            <svg class="music-note-svg" viewBox="0 0 16 16" fill="none"><path d="M6.2 12.2V4.3L12.8 3V10.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.6" cy="12.2" r="1.7" stroke="currentColor" stroke-width="1.4"/><circle cx="11.2" cy="10.8" r="1.7" stroke="currentColor" stroke-width="1.4"/></svg>
+            <span class="eq-bars mini-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button id="btn-drawer-bookmarks" class="icon-btn" type="button" title="Закладки (Ctrl+B)">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M4.2 2.8H11.8V13.4L8 10.8L4.2 13.4V2.8Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="btn-drawer-history" class="icon-btn" type="button" title="История (Ctrl+H)">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.3" stroke="currentColor" stroke-width="1.45"/><path d="M8 5V8.3L10.3 9.7" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="btn-devtools" class="icon-btn" type="button" title="Инструменты разработчика (F12)">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M5.5 5L2.5 8L5.5 11M10.5 5L13.5 8L10.5 11M8.8 3.8L7.2 12.2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button id="btn-drawer-settings" class="icon-btn settings-btn" type="button" title="Стиль, ушки и настройки">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M7.6 8C5.2 5.4 2.4 5.7 2.4 8C2.4 10.3 5.2 10.6 7.6 8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M8.4 8C10.8 5.4 13.6 5.7 13.6 8C13.6 10.3 10.8 10.6 8.4 8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Silk Ribbon Progress Loader -->
+        <div id="load-progress" class="load-progress"></div>
+      </section>
+
+      <!-- Bookmarks Ribbon Bar (30px, optional) -->
+      <nav id="bookmarks-bar" class="bookmarks-bar" aria-label="Закладки"></nav>
+
+      <!-- Main Middle Row: Content Viewport Hole (covered by native tab WebView) + Right Side Drawer -->
+      <div id="middle-stage" class="middle-stage">
+        <div class="viewport-backdrop">
+          <div class="striped-accent-rail"></div>
+        </div>
+
+        <!-- Side Drawer (336px when open) -->
+        <aside id="side-drawer" class="side-drawer hidden">
+          <div class="drawer-header">
+            <div class="drawer-tabs">
+              <button class="dtab" data-dtab="music" type="button">Музыка</button>
+              <button class="dtab" data-dtab="bookmarks" type="button">Закладки</button>
+              <button class="dtab" data-dtab="history" type="button">История</button>
+              <button class="dtab" data-dtab="settings" type="button">Стиль</button>
+            </div>
+            <button id="btn-close-drawer" class="icon-btn sm" type="button" title="Закрыть панель">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <!-- Panel: Built-in KuroMimi Music (Free, Zero Ads, Zero Subscription) -->
+          <div id="panel-music" class="drawer-panel hidden">
+            <div class="music-top">
+              <div class="music-brand-row">
+                <div class="music-title-group">
+                  <span class="music-brand">KuroMimi Sound</span>
+                  <span class="music-free-tag" id="music-free-tag">0 рекламы</span>
+                </div>
+                <button id="btn-open-spotify-web" class="music-ext-btn" type="button" title="Открыть официальный Spotify Web в новой вкладке">Spotify ↗</button>
+              </div>
+
+              <div class="music-subtabs">
+                <button class="msub active" data-msub="tracks" type="button">Треки</button>
+                <button class="msub" data-msub="radio" type="button">Радио</button>
+                <button class="msub" data-msub="liked" type="button">♡ <span id="liked-count">0</span></button>
+                <button class="msub" data-msub="local" type="button">MP3</button>
+              </div>
+
+              <form id="music-search-form" class="music-search-row" autocomplete="off">
+                <input id="music-search-input" class="panel-input" type="text" placeholder="Поиск треков, артистов, жанров..." />
+                <button id="btn-music-search" class="mini-action-btn" type="submit">Найти</button>
+              </form>
+
+              <div id="music-genre-row" class="music-genre-row"></div>
+            </div>
+
+            <!-- Local MP3 Picker Strip (visible only in 'local' subtab) -->
+            <div id="music-local-bar" class="music-local-bar hidden">
+              <label class="local-pick-btn" for="local-audio-input">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14"><path d="M8 3.2V12.8M3.2 8H12.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span id="local-pick-label">Добавить MP3 / FLAC / WAV с ПК</span>
+              </label>
+              <input id="local-audio-input" type="file" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a" multiple class="hidden" />
+            </div>
+
+            <div id="music-list" class="panel-list music-list"></div>
+
+            <!-- Docked Now Playing Deck -->
+            <div class="np-deck">
+              <div class="np-meta-row">
+                <div class="np-cover" id="np-cover">
+                  <svg viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M9 18V6L20 4V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                </div>
+                <div class="np-text">
+                  <div class="np-title" id="np-title">Выберите трек</div>
+                  <div class="np-artist" id="np-artist">Без рекламы и подписок ♡</div>
+                </div>
+                <button id="np-like-btn" class="icon-btn sm np-like" type="button" title="В любимые">
+                  <svg viewBox="0 0 16 16" fill="none"><path class="heart-path" d="M8 13.2S2.8 9.9 2.8 6.1A3 3 0 0 1 8 4.2A3 3 0 0 1 13.2 6.1C13.2 9.9 8 13.2 8 13.2Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+
+              <div class="np-seek-row">
+                <span class="np-time" id="np-cur">0:00</span>
+                <input id="np-seek" class="np-slider" type="range" min="0" max="1000" value="0" />
+                <span class="np-time" id="np-dur">0:00</span>
+              </div>
+
+              <div class="np-controls-row">
+                <button id="np-shuffle" class="icon-btn sm" type="button" title="Перемешать">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 5H5.2L10.3 11H13.5M11.7 9.2L13.5 11L11.7 12.8M2.5 11H5.2L6.8 9.1M9.2 6.5L10.3 5H13.5M11.7 3.2L13.5 5L11.7 6.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button id="np-prev" class="icon-btn sm" type="button" title="Предыдущий">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M4 3.8V12.2M12 4L6.4 8L12 12V4Z" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/></svg>
+                </button>
+                <button id="np-play" class="np-play-btn" type="button" title="Воспроизвести / Пауза">
+                  <svg id="np-icon-play" viewBox="0 0 16 16" fill="none"><path d="M5.2 3.3L12.6 8L5.2 12.7V3.3Z" fill="currentColor"/></svg>
+                  <svg id="np-icon-pause" class="hidden" viewBox="0 0 16 16" fill="none"><rect x="4.2" y="3.5" width="2.6" height="9" rx="0.8" fill="currentColor"/><rect x="9.2" y="3.5" width="2.6" height="9" rx="0.8" fill="currentColor"/></svg>
+                </button>
+                <button id="np-next" class="icon-btn sm" type="button" title="Следующий">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M12 3.8V12.2M4 4L9.6 8L4 12V4Z" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"/></svg>
+                </button>
+                <button id="np-repeat" class="icon-btn sm" type="button" title="Повтор">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 7.5V6A2.5 2.5 0 0 1 5.5 3.5H12.5M10.7 1.8L12.5 3.5L10.7 5.2M13 8.5V10A2.5 2.5 0 0 1 10.5 12.5H3.5M5.3 10.8L3.5 12.5L5.3 14.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+
+              <div class="np-vol-row">
+                <button id="np-mute" class="icon-btn sm" type="button" title="Звук">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M3 6.2H5.8L9.2 3.5V12.5L5.8 9.8H3V6.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path id="vol-waves" d="M11.3 5.8A3.2 3.2 0 0 1 11.3 10.2M12.9 4.2A5.3 5.3 0 0 1 12.9 11.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+                </button>
+                <input id="np-vol" class="np-slider vol-slider" type="range" min="0" max="100" value="80" />
+                <span class="np-vol-pct" id="np-vol-pct">80%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel: Bookmarks -->
+          <div id="panel-bookmarks" class="drawer-panel">
+            <div class="panel-search-row">
+              <input id="bookmark-filter" class="panel-input" type="text" placeholder="Поиск закладок..." />
+            </div>
+            <div id="bookmarks-list" class="panel-list"></div>
+          </div>
+
+          <!-- Panel: History -->
+          <div id="panel-history" class="drawer-panel hidden">
+            <div class="panel-search-row">
+              <input id="history-filter" class="panel-input" type="text" placeholder="Поиск по истории..." />
+              <button id="btn-clear-history" class="mini-action-btn" type="button" title="Очистить историю">Очистить</button>
+            </div>
+            <div id="history-list" class="panel-list"></div>
+          </div>
+
+          <!-- Panel: Style & Settings -->
+          <div id="panel-settings" class="drawer-panel hidden">
+            <div class="settings-scroll">
+              <div class="setting-block">
+                <h3 class="setting-title" data-i18n="theme_title">Монохромная тема</h3>
+                <div class="theme-grid">
+                  <button class="theme-card" data-theme-pick="kuro-maid" type="button">
+                    <span class="swatch sw-kuro"><i></i></span>
+                    <span class="theme-label">Kuro Maid</span>
+                  </button>
+                  <button class="theme-card" data-theme-pick="shiro-neko" type="button">
+                    <span class="swatch sw-shiro"><i></i></span>
+                    <span class="theme-label">Shiro Neko</span>
+                  </button>
+                  <button class="theme-card" data-theme-pick="striped-plush" type="button">
+                    <span class="swatch sw-striped"><i></i></span>
+                    <span class="theme-label">Striped</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="setting-block">
+                <h3 class="setting-title" data-i18n="ears_title">Ушки на окне</h3>
+                <div class="ear-grid">
+                  <button class="choice-pill" data-ear-pick="cat" type="button">Неко</button>
+                  <button class="choice-pill" data-ear-pick="bunny" type="button">Зайка</button>
+                  <button class="choice-pill" data-ear-pick="fox" type="button">Кицунэ</button>
+                  <button class="choice-pill" data-ear-pick="none" type="button">Скрыть</button>
+                </div>
+              </div>
+
+              <div class="setting-block">
+                <h3 class="setting-title" data-i18n="decor_title">Декор и аксессуары</h3>
+                <label class="toggle-row">
+                  <span data-i18n="opt_bows">Бантики на ушках</span>
+                  <input type="checkbox" id="opt-bows" />
+                  <span class="toggle-track"></span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="opt_piercings">Серебряный пирсинг</span>
+                  <input type="checkbox" id="opt-piercings" />
+                  <span class="toggle-track"></span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="opt_lace">Кружевная кайма</span>
+                  <input type="checkbox" id="opt-lace" />
+                  <span class="toggle-track"></span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="opt_stripes">Полоски (гольфы)</span>
+                  <input type="checkbox" id="opt-stripes" />
+                  <span class="toggle-track"></span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="opt_bmbar">Панель закладок</span>
+                  <input type="checkbox" id="opt-bmbar" />
+                  <span class="toggle-track"></span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="opt_adshield">Щит от рекламы</span>
+                  <input type="checkbox" id="opt-adshield" />
+                  <span class="toggle-track"></span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="opt_petsounds">Звуки котика и ушек</span>
+                  <input type="checkbox" id="opt-petsounds" />
+                  <span class="toggle-track"></span>
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="opt_session">Восстанавливать вкладки</span>
+                  <input type="checkbox" id="opt-session" />
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="setting-block">
+                <h3 class="setting-title" data-i18n="search_title">Поисковая система</h3>
+                <div class="ear-grid">
+                  <button class="choice-pill" data-engine-pick="google" type="button">Google</button>
+                  <button class="choice-pill" data-engine-pick="duckduckgo" type="button">DuckDuckGo</button>
+                  <button class="choice-pill" data-engine-pick="yandex" type="button">Яндекс</button>
+                  <button class="choice-pill" data-engine-pick="bing" type="button">Bing</button>
+                </div>
+              </div>
+
+              <div class="setting-block">
+                <h3 class="setting-title" data-i18n="lang_title">Язык интерфейса</h3>
+                <div class="ear-grid two-col">
+                  <button class="choice-pill" data-lang-pick="ru" type="button">Русский</button>
+                  <button class="choice-pill" data-lang-pick="en" type="button">English</button>
+                </div>
+              </div>
+
+              <div class="setting-block shortcuts-block">
+                <h3 class="setting-title" data-i18n="keys_title">Горячие клавиши</h3>
+                <div class="shortcut-list">
+                  <div><kbd>Ctrl+T</kbd><span>Новая вкладка</span></div>
+                  <div><kbd>Ctrl+W</kbd><span>Закрыть вкладку</span></div>
+                  <div><kbd>Ctrl+Shift+T</kbd><span>Вернуть вкладку</span></div>
+                  <div><kbd>Ctrl+L</kbd><span>Адресная строка</span></div>
+                  <div><kbd>Ctrl+B / H</kbd><span>Закладки / История</span></div>
+                  <div><kbd>Ctrl+M</kbd><span>Музыка без рекламы</span></div>
+                  <div><kbd>F11 / F12</kbd><span>Полный экран / DevTools</span></div>
+                  <div><kbd>!yt / !gh / !w</kbd><span>Быстрый поиск в строке</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Status Strip (26px) -->
+      <footer id="status-bar" class="status-bar">
+        <div class="status-left">
+          <span class="status-kaomoji" id="status-kaomoji">(=^･ω･^=)</span>
+          <span class="status-sep">·</span>
+          <span class="status-host" id="status-host">kuromimi://newtab</span>
+        </div>
+
+        <!-- Inline Toast Pill (always visible in status bar, never clipped by content WebView) -->
+        <div id="toast-slot" class="toast-slot hidden">
+          <span id="toast-text" class="toast-text"></span>
+          <button id="toast-action" class="toast-action hidden" type="button">Открыть</button>
+        </div>
+
+        <div class="status-right">
+          <div id="mini-player" class="mini-player">
+            <button id="mini-open" class="mini-track-btn" type="button" title="Открыть плеер (Ctrl+M)">
+              <span class="eq-bars status-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="mini-track-label">♪ Музыка</span>
+            </button>
+            <div id="mini-controls" class="mini-controls hidden">
+              <button id="mini-prev" class="status-mini-btn" type="button" title="Предыдущий">‹</button>
+              <button id="mini-play" class="status-mini-btn" type="button" title="Пауза / Старт">▶</button>
+              <button id="mini-next" class="status-mini-btn" type="button" title="Следующий">›</button>
+            </div>
+          </div>
+          <button id="btn-status-pat" class="status-pill" type="button" title="Погладить ушки">
+            <span class="pat-heart">♡</span>
+            <span id="status-pats">0</span>
+          </button>
+          <div class="status-zoom">
+            <button id="btn-zoom-out" class="status-mini-btn" type="button" title="Уменьшить">−</button>
+            <button id="btn-zoom-reset" class="status-zoom-val" type="button" title="Сбросить масштаб">100%</button>
+            <button id="btn-zoom-in" class="status-mini-btn" type="button" title="Увеличить">+</button>
+          </div>
+          <button id="btn-quick-theme" class="status-pill" type="button" title="Сменить чёрно-белую тему">
+            <span id="status-theme-label">Kuro</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/chrome/chrome.js"></script>
+</body>
+</html>

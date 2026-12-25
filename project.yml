@@ -1,0 +1,42 @@
+name: KuroMimi
+options:
+  bundleIdPrefix: dev.kuromimi
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_BITCODE: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+targets:
+  KuroMimi:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    info:
+      path: KuroMimi/Info.plist
+    sources:
+      - path: KuroMimi/Sources
+      - path: KuroMimi/Assets.xcassets
+      - path: KuroMimi/Resources/Web
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.kuromimi.browser
+        PRODUCT_NAME: KuroMimi
+        INFOPLIST_FILE: KuroMimi/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        SUPPORTS_MACCATALYST: NO
+    dependencies:
+      - sdk: UIKit.framework
+      - sdk: WebKit.framework
+      - sdk: AVFoundation.framework

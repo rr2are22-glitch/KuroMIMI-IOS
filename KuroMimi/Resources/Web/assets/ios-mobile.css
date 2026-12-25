@@ -1,0 +1,312 @@
+/* KuroMimi iOS Mobile & Touch Adaptation Layer */
+
+html, body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Hide desktop-only window chrome on iOS */
+.resize-handle,
+.window-controls,
+#btn-devtools {
+  display: none !important;
+}
+
+.chrome-root {
+  padding: 0 !important;
+}
+
+.browser-shell {
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* Touch-friendly ragdoll canvas */
+#pet-canvas {
+  touch-action: none;
+}
+
+/* ================= COMPACT IPHONE CHROME (< 640px) ================= */
+@media (max-width: 639px) {
+  .ear-unit {
+    width: 84px !important;
+    height: 40px !important;
+  }
+  .ear-center-drag {
+    width: 96px !important;
+  }
+  .center-mini-bow svg {
+    width: 48px !important;
+    height: 20px !important;
+  }
+
+  .brand-name {
+    display: none !important;
+  }
+  .brand-chip {
+    padding: 0 4px !important;
+  }
+
+  .tabs-strip {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-item {
+    min-width: 112px !important;
+    max-width: 168px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Two-row mobile toolbar: omnibox on top, controls below */
+  .toolbar {
+    height: var(--toolbar-h) !important;
+    min-height: var(--toolbar-h) !important;
+    flex-wrap: wrap !important;
+    align-content: center !important;
+    padding: 4px 8px !important;
+    gap: 5px 4px !important;
+  }
+  .omnibox-wrap {
+    order: -1 !important;
+    flex: 1 0 100% !important;
+    height: 34px !important;
+  }
+  .omnibox-input {
+    font-size: 16px !important; /* prevents iOS Safari auto-zoom on focus */
+  }
+  #btn-copy-url {
+    display: none !important;
+  }
+  .nav-group {
+    flex: 0 0 auto !important;
+    gap: 1px !important;
+  }
+  .tool-group {
+    margin-left: auto !important;
+    gap: 2px !important;
+  }
+  .toolbar .icon-btn {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .shield-btn {
+    padding: 0 6px !important;
+    height: 28px !important;
+  }
+
+  /* Full-width mobile sheet for side drawer */
+  .side-drawer {
+    width: 100% !important;
+    min-width: 100% !important;
+    border-left: none !important;
+  }
+  .panel-input,
+  .mini-input,
+  .mini-in {
+    font-size: 16px !important;
+  }
+
+  /* Compact bottom status bar */
+  .status-bar {
+    padding: 0 8px !important;
+    gap: 6px !important;
+  }
+  #status-host {
+    max-width: 110px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  .mini-player {
+    max-width: 155px !important;
+  }
+}
+
+/* ================= COMPACT IPHONE KUROMIMI MUSIC (< 768px) ================= */
+@media (max-width: 767px) {
+  .app-shell {
+    flex-direction: column !important;
+    height: calc(100vh - 112px) !important;
+    height: calc(100dvh - 112px) !important;
+    padding: 6px 6px 0 6px !important;
+    gap: 6px !important;
+  }
+
+  .sidebar {
+    width: 100% !important;
+    min-width: 100% !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .side-brand {
+    padding: 4px 8px 0 !important;
+  }
+
+  .side-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+  .side-nav::-webkit-scrollbar { display: none; }
+  .nav-item {
+    flex-shrink: 0 !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .lib-card {
+    max-height: 92px !important;
+    padding: 6px !important;
+  }
+  .lib-list {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+  }
+  #custom-playlists {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+  }
+  .lib-item {
+    flex-shrink: 0 !important;
+    width: auto !important;
+    padding: 4px 8px !important;
+  }
+  .spotify-ext-btn {
+    display: none !important;
+  }
+
+  .top-bar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  .top-right-badges {
+    display: none !important;
+  }
+  .search-input {
+    font-size: 16px !important;
+  }
+
+  .main-scroll {
+    padding: 8px 10px 18px !important;
+  }
+  .page-h1 {
+    font-size: 24px !important;
+  }
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .qcard {
+    height: 48px !important;
+    gap: 8px !important;
+  }
+  .qcard-art {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .qcard-title {
+    font-size: 12px !important;
+  }
+  .search-top-split {
+    grid-template-columns: 1fr !important;
+  }
+  .pl-hero {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .pl-hero-art {
+    width: 108px !important;
+    height: 108px !important;
+  }
+  .pl-hero-title {
+    font-size: 28px !important;
+  }
+  .table-head,
+  .trow {
+    grid-template-columns: 24px 1fr 62px 42px !important;
+    gap: 6px !important;
+    padding: 6px !important;
+  }
+
+  /* Two-tier mobile music player bar */
+  .player-bar {
+    height: 112px !important;
+    padding: 8px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+  .pb-left {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  .pb-center {
+    width: 100% !important;
+  }
+  .pb-right {
+    display: none !important;
+  }
+  .yt-stage:not(.collapsed) {
+    right: 8px !important;
+    bottom: 120px !important;
+    width: 240px !important;
+  }
+  .yt-player-mount {
+    width: 240px !important;
+    height: 135px !important;
+  }
+}
+
+/* ================= COMPACT IPHONE NEWTAB (< 640px) ================= */
+@media (max-width: 639px) {
+  .stage {
+    padding: 18px 14px 24px !important;
+    gap: 18px !important;
+  }
+  .hero {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+  .mascot-svg {
+    width: 136px !important;
+    height: auto !important;
+  }
+  .clock-time {
+    font-size: 46px !important;
+  }
+  .search-input {
+    font-size: 16px !important;
+  }
+  .dials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .nt-footer {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .pet-controls {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  .add-dial-form {
+    flex-direction: column !important;
+  }
+}

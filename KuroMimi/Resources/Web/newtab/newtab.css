@@ -1,0 +1,714 @@
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('/assets/fonts/nunito-cyr.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('/assets/fonts/nunito-lat.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant-cyr.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant-lat.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant-italic-cyr.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant-italic-lat.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --bg: #0b0b0e;
+  --surface: #131318;
+  --surface-hover: #1b1b22;
+  --fg: #f7f7fb;
+  --fg-muted: #9c9caa;
+  --ink: #fafafc;
+  --ink-inv: #0b0b0e;
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.32);
+  --dot: rgba(255, 255, 255, 0.065);
+  --lace: rgba(255, 255, 255, 0.28);
+
+  --m-dark: #0d0d11;
+  --m-light: #fafafc;
+}
+
+html[data-theme="shiro-neko"] {
+  --bg: #f6f6fa;
+  --surface: #ffffff;
+  --surface-hover: #ededf3;
+  --fg: #0d0d12;
+  --fg-muted: #565666;
+  --ink: #0b0b0f;
+  --ink-inv: #fafafc;
+  --border: rgba(13, 13, 18, 0.13);
+  --border-strong: rgba(13, 13, 18, 0.34);
+  --dot: rgba(13, 13, 18, 0.065);
+  --lace: rgba(13, 13, 18, 0.24);
+
+  --m-dark: #0e0e13;
+  --m-light: #ffffff;
+}
+
+html[data-theme="striped-plush"] {
+  --bg: #070709;
+  --surface: #101015;
+  --surface-hover: #1a1a22;
+  --fg: #ffffff;
+  --fg-muted: #b2b2c0;
+  --ink: #ffffff;
+  --ink-inv: #070709;
+  --border: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.5);
+  --dot: rgba(255, 255, 255, 0.09);
+  --lace: rgba(255, 255, 255, 0.52);
+
+  --m-dark: #070709;
+  --m-light: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--ink-inv);
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Subtle dot-lace fabric backdrop (no GPU mask-image overdraw!) */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
+  opacity: 0.72;
+}
+
+/* Top Scalloped Lace Trim */
+.lace-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 24px 10px;
+  background-image: radial-gradient(circle at 12px 0, var(--lace) 0, var(--lace) 7.5px, transparent 8.5px);
+}
+
+html[data-lace="false"] .lace-top {
+  display: none;
+}
+
+/* Side Thigh-High Monochrome Striped Ribbons */
+.stripe-ribbon {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  pointer-events: none;
+  opacity: 0.24;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ink) 0 7px,
+    transparent 7px 14px
+  );
+}
+
+.stripe-left { left: 0; }
+.stripe-right { right: 0; }
+
+html[data-theme="striped-plush"] .stripe-ribbon {
+  width: 11px;
+  opacity: 0.55;
+}
+
+html[data-stripes="false"] .stripe-ribbon {
+  display: none;
+}
+
+/* Main Stage */
+.stage {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+/* ================= HERO & INTERACTIVE MASCOT ================= */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+
+.mascot-btn {
+  position: relative;
+  width: 154px;
+  height: 126px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.mascot-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.mascot-btn:active {
+  transform: scale(0.96);
+}
+
+.mascot-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.m-fill-dark { fill: var(--m-dark); }
+.m-fill-light { fill: var(--m-light); }
+.m-stroke-light { stroke: var(--m-light); }
+.m-stroke-dark { stroke: var(--m-dark); }
+.m-whiskers { opacity: 0.72; }
+
+.m-ears { display: none; }
+html[data-ears="cat"] .m-ears-cat,
+html[data-ears="none"] .m-ears-cat { display: block; }
+html[data-ears="bunny"] .m-ears-bunny { display: block; }
+html[data-ears="fox"] .m-ears-fox { display: block; }
+
+html[data-bows="false"] .m-bow { display: none; }
+html[data-piercings="false"] .m-pierce { display: none; }
+html[data-lace="false"] .m-headband { display: none; }
+
+.m-ear-l, .m-ear-r {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.mascot-btn:hover .m-ear-l { transform: rotate(-6deg); }
+.mascot-btn:hover .m-ear-r { transform: rotate(6deg); }
+
+.m-eyes-happy { opacity: 0; transition: opacity 0.14s; }
+.m-eyes-normal { opacity: 1; transition: opacity 0.14s; }
+.m-blush { opacity: 0.35; transition: opacity 0.2s; }
+
+.mascot-btn.happy .m-eyes-happy { opacity: 1; }
+.mascot-btn.happy .m-eyes-normal { opacity: 0; }
+.mascot-btn.happy .m-blush { opacity: 1; }
+.mascot-btn.happy .m-ear-l { transform: rotate(-14deg) scaleY(0.9); }
+.mascot-btn.happy .m-ear-r { transform: rotate(14deg) scaleY(0.9); }
+
+.mascot-float {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mascot-float.pop {
+  animation: heartFloat 0.9s var(--ease-out) forwards;
+}
+
+@keyframes heartFloat {
+  0% { opacity: 0; transform: translateY(8px) scale(0.7); }
+  25% { opacity: 1; transform: translateY(-4px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.95); }
+}
+
+.hero-time-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.clock-time {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.greeting {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--fg);
+  margin-top: 2px;
+}
+
+.clock-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  text-transform: capitalize;
+}
+
+/* ================= SEARCH BAR ================= */
+.search-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.search-bar {
+  width: 100%;
+  max-width: 620px;
+  height: 50px;
+  padding: 5px 6px 5px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.search-bar:focus-within {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+}
+
+.search-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  caret-color: var(--ink);
+}
+
+.search-input::placeholder {
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.search-submit {
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--ink);
+  color: var(--ink-inv);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s, transform 0.14s;
+}
+
+.search-submit:hover {
+  opacity: 0.9;
+}
+.search-submit:active {
+  transform: scale(0.96);
+}
+
+.engine-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.eng-pill {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.eng-pill:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.eng-pill.active {
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-color: var(--ink);
+}
+
+/* ================= SPEED DIALS ================= */
+.dials-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dials-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dials-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--fg);
+}
+
+.add-toggle-btn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.add-toggle-btn:hover {
+  background: var(--ink);
+  color: var(--ink-inv);
+}
+
+.add-dial-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+
+.mini-in {
+  flex: 1 1 160px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+
+.mini-in.sm {
+  flex: 0.5 1 90px;
+}
+
+.mini-in:focus {
+  border-color: var(--ink);
+}
+
+.mini-submit {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: none;
+  background: var(--ink);
+  color: var(--ink-inv);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 680px) {
+  .dials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dial-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.18s var(--ease-out), border-color 0.18s, background 0.18s;
+}
+
+.dial-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  background: var(--surface-hover);
+}
+
+.dial-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.dial-icon-box img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.dial-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.dial-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dial-tag {
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dial-del {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.14s, background 0.14s, color 0.14s;
+}
+
+.dial-tile:hover .dial-del {
+  opacity: 1;
+}
+
+.dial-del:hover {
+  background: var(--ink);
+  color: var(--ink-inv);
+}
+
+/* ================= FOOTER ================= */
+.nt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--fg-muted);
+  flex-wrap: wrap;
+}
+
+.nt-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.style-cta {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.style-cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.style-cta:hover {
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-color: var(--ink);
+}
+
+
+/* ================= RAGDOLL CAT LAYER & PLAYGROUND CONTROLS ================= */
+.neko-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.pet-controls,
+.nt-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pet-pill {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.pet-pill:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.pet-pill.active {
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-color: var(--ink);
+}
