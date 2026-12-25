@@ -1,0 +1,59 @@
+name: Build KuroMimi iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build ARM64 iOS Release (.app)
+        run: |
+          xcodebuild \
+            -project KuroMimi.xcodeproj \
+            -scheme KuroMimi \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package KuroMimi.ipa
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/KuroMimi.app"
+          test -d "$APP_PATH"
+          test -f "$APP_PATH/KuroMimi"
+          test -f "$APP_PATH/Web/chrome/index.html"
+          test -f "$APP_PATH/Web/music/index.html"
+          test -f "$APP_PATH/Web/newtab/index.html"
+          test -f "$APP_PATH/Web/pet/index.html"
+
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/KuroMimi.app
+
+          codesign --force --deep --sign - build/ipa/Payload/KuroMimi.app || true
+
+          cd build/ipa
+          zip -r -y ../KuroMimi.ipa Payload
+          ls -lh ../KuroMimi.ipa
+
+      - name: Upload KuroMimi.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KuroMimi-iOS-IPA
+          path: build/KuroMimi.ipa
+          if-no-files-found: error
